@@ -1,6 +1,6 @@
 refFunction plugin will soon be included to core.
 The development is at very early stage and is preliminarly focused to overcome performance and stability issues.
-Edit this document to suggest improvements and feature requests:
+Edit this document to suggest improvements and feature requests to forward to core developers:
 
 ## PROPOSED SYNTAX:
 
