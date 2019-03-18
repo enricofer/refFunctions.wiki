@@ -1,7 +1,7 @@
 refFunction plugin will soon be included to core.
-The development is at very early stage and is preliminarly focused to overcome performance and stability issues so and It's time to suggest improvements and suggestions:
+The development is at very early stage and is preliminarly focused to overcome performance and stability issues so and Edit this document to suggest improvements and suggestions:
 
-## SYNTAX:
+## PROPOSED SYNTAX:
 
   geom_reference(_LAYER_ID_, _METHOD_, _OUTPUT_, _ATTRIBUTE_NAME_)
 
