@@ -57,11 +57,11 @@ The main function `geometry_overlay` will perform the spatial condition provided
 
 `geometry_overlay_intersects(_LAYER ID_, _OUTPUT_)`
 
-`geometry_overlay_touches(_LAYER ID_, _OUTPUT_)`
+`geometry_overlay_touches(_LAYER_, _OUTPUT_)`
 
-`geometry_overlay_within(_LAYER ID_, _OUTPUT_)`
+`geometry_overlay_within(_LAYER_, _OUTPUT_)`
 
-`geometry_overlay_contains(_LAYER ID_, _OUTPUT_)`
+`geometry_overlay_contains(_LAYER_, _OUTPUT_)`
 
 and so on...
 
