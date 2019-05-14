@@ -1,12 +1,18 @@
-refFunction plugin will soon be included to core.
-The development is at very early stage and is preliminarly focused to overcome performance and stability issues.
-Edit this document to suggest improvements and feature requests to forward to core developers:
-
 # QGIS Enhancement: Spatial references in Expressions
+
+**Date** YYYY/MM/DD
+
+**Author** FirstName SurName (@user)
+
+**Contact** user at domain dot tld
+
+**maintainer** @user
+
+**Version** QGIS X.X
 
 # Summary
 
-The aim of this proposal is to add a set of new spatial reference functions in the Expression builder (AKA Field Calculator). 
+The aim of this proposal is to add a set of new spatial reference functions in the Expression builder (AKA Field Calculator).
 
 This new feature will allow the re-use of features attributes and geometry located in other layers but spatially related with the currently evaluated feature.
 
@@ -19,25 +25,29 @@ At the moment spatial reference in expressions can be performed with [refFunctio
 Adding a new function with the following syntax:
 
 ```
-geometry_overlay(_LAYER ID_, _METHOD_, _OUTPUT_)
+geometry_overlay(_LAYER_, _METHOD_, _OUTPUT_)
 ```
 
 with these arguments:
 
-- `_LAYER ID_`: type "String", required: the layer id of the layer on witch perform spatial reference
-
-- `_METHOD_`: type "String", required: spatial condition to verify
-
-  - "intersects"
-  - "within"
-  - "contains"
-  - ...
-
-- `_OUTPUT_`: type "String", optional:
-
-  - if `OUTPUT` argument is not provided the command returns a boolean value depending whether or not the provided spatial condition is satisfied.
-  - `$geometry`: returns an array containing the geometries of the features satisfying the provided spatial condition
-  - `attribute_name`: returns an array containing the attribute values of the features satisfying the provided spatial condition
+-   `_LAYER_`: type "String" or "QgsVectorLayer", required: the layer id, layer name or layer object of the target layer on witch perform spatial reference
+    
+-   `_METHOD_`: type "String", required: spatial condition to verify
+    
+    -   "intersects"
+        
+    -   "within"
+        
+    -   "contains"
+        
+    -   ...
+        
+-   `_OUTPUT_`: type "String", an optional Expression:
+    
+    -   if `_OUTPUT_` argument is not provided the command returns a boolean value depending whether or not the provided spatial condition is satisfied.
+        
+    -   Otherwise the `_OUTPUT_` contains an expression to be performed on target layer context for extracting related informations such as `' "target_layer_field_name" '` , `' $geometry '`, `' $area '` or `' "field1" || "field2" * 3 + "field3" '`
+        
 
 A target value can be retrieved from the output list using an array function, for example array_first, array_cat, array_get, array_lenght or summarized with other aggregates functions ( sum, count, etc...).
 
@@ -45,7 +55,7 @@ At this point existing Array functions group lacks of many geometry and number a
 
 The main function `geometry_overlay` will perform the spatial condition provided as parameter, but to improve discoverability by autocompletion search more self explained aliasies will be created:
 
-`geometry_overlay_intersects(_LAYER ID_,  _OUTPUT_)`
+`geometry_overlay_intersects(_LAYER ID_, _OUTPUT_)`
 
 `geometry_overlay_touches(_LAYER ID_, _OUTPUT_)`
 
@@ -59,11 +69,36 @@ and so on...
 
 `geometry_overlay('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','intersect')`: returns true or false (this method covers the most used case, can act as spatial modifier in rule symbology )
 
-`array_sum(geometry_overlay('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','contain','population'))`: returns the sum of the values of field population of the features satisfying spatial condition
+`array_sum(geometry_overlay_contains('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad', ' "population" '))`: returns the sum of the values of field population of the features satisfying spatial condition
 
-`array_lenght(geometry_overlay('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','contain',''))`: returns the count  of the features satisfying spatial condition (in this case the empty attribute value returns an array of booleans)
+`array_lenght(geometry_overlay('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','contains',' "fid" '))`: returns the count of the features satisfying spatial condition (in this case the field parameter is needed to return an array of results to be counted)
 
-`array_first(geometry_overlay('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','touch','$geometry'))` returns the first geometry from the features satisfying the "touch" spatial condition
+`array_first(geometry_overlay_touch('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','$geometry'))` returns the first geometry from the features satisfying the "touch" spatial condition
+
+`array_first(geometry_overlay_intersects('layer_e5313dca_be5e_4d28_95f9_8c58b41ef4ad','buffer($geometry,20)'))` returns the first buffered geometry from the features satisfying the "intersects" spatial condition
 
 other aggregation modes would be possible taking vantage of aggregate function, extending them to apply to arrays as well as for layer features.
 
+### Affected Files
+
+core/expression/qgsexpressionfunction.cpp
+
+## Performance Implications
+
+**(required if known at design time)**
+
+## Further Considerations/Improvements
+
+*(optional)*
+
+## Backwards Compatibility
+
+**(required)**
+
+## Issue Tracking ID(s)
+
+*(optional)*
+
+## Votes
+
+(required)
